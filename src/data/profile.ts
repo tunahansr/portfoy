@@ -10,6 +10,8 @@ export const profile = {
   shortTitle: "Yazılım Mimarı & Full Stack Geliştirici",
   contact: {
     phoneDisplay: "0 541 899 21 60",
+    /** Yurt dışı ziyaretçiler için uluslararası biçim. */
+    phoneDisplayIntl: "+90 541 899 21 60",
     phoneE164: "+905418992160",
     email: "tunaha.srn@gmail.com",
     /** İngilizce (/en) sayfada gösterilen iş e-postası. Kişisel Gmail adresi orada gösterilmez. */
@@ -21,7 +23,11 @@ export const profile = {
    * NEXT_PUBLIC_SITE_URL ortam değişkeninden okunur; tanımlı değilse yerel adres kullanılır.
    */
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
-  social: [] as { label: string; url: string }[],
+  /** Sosyal bağlantılar. LinkedIn adresi kullanıcıdan bekleniyor (2026-11-28); boşken sitede gösterilmez. */
+  social: {
+    instagram: "https://www.instagram.com/developer.dll/",
+    linkedin: "",
+  },
 } as const;
 
 export const contactLinks = {

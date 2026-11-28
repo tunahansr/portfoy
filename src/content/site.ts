@@ -1,300 +1,354 @@
 /**
- * TR ve EN sitenin ortak içeriği (aynı tasarım, aynı bölümler). 2026-11-27.
- * KURAL: Müşterilerle gizlilik sözleşmeleri var. Hiçbir yerde marka, müşteri veya ürün adı yazılmaz;
- * ürünler yaptıkları işle anlatılır. Ekran görüntülerindeki veriler örnektir. Uydurma rakam/yorum yok.
- * Ödeme: yalnızca Garanti BBVA hesabına banka havalesi (TR: TL havale/EFT/FAST, yurt dışı: SWIFT).
- * Banka hesap bilgisi sitede yayınlanmaz; faturayla yazılı iletilir.
+ * TR ve EN sitenin ortak içeriği (aynı tasarım, aynı bölümler). Güncelleme: 2026-11-28.
+ * Ana teklif: yurt dışındaki küçük işletmeler için online mağaza. Site İngilizce açılır (/), Türkçe /tr.
+ *
+ * KURALLAR
+ * - Müşterilerle gizlilik sözleşmeleri var: hiçbir yerde müşteri marka/ürün adı yazılmaz.
+ *   Kurye uygulamalarının mağaza linkleri kullanıcı onayıyla (2026-11-28) adsız butonlarla verilir.
+ * - Sitede ülke adı geçmez. Uydurma rakam/yorum yok ("1,000 couriers" kullanıcının verdiği rakam).
+ * - Ödeme: yalnızca Garanti BBVA hesabına banka havalesi (kullanıcı kararı 2026-11-28). IBAN sitede yok.
+ * - Başvuru formu yok: müşteri WhatsApp veya telefonla ulaşır; WhatsApp mesajı hazır şablonla açılır.
  */
 export type Lang = "tr" | "en";
 
-export const packagePrices = [
-  { id: "qr", price: 99 },
-  { id: "starter", price: 249 },
-  { id: "business", price: 449, popular: true },
-  { id: "booking", price: 599 },
-  { id: "store", price: 799 },
-  { id: "redesign", price: 199, from: true },
-] as const;
+/** Tek fiyat kaynağı (USD). Sayfa, JSON-LD ve WhatsApp şablonu buradan okur. */
+export const pricing = {
+  diy: { id: "diy", start: 10, monthly: 12 },
+  done: { id: "done", start: 10, onDelivery: 89, total: 99, monthly: 12 },
+} as const;
+
+/** "1,000 couriers work in our courier panel" — kullanıcının verdiği rakam (2026-11-28). */
+export const courierCount = "1,000";
 
 const tr = {
   meta: {
-    title: "Tunahan ŞİRİN — Yazılım geliştirici",
+    title: "Tunahan ŞİRİN — Küçük işletmeler için online mağaza",
     description:
-      "İşletmeler için web siteleri, online mağazalar, mobil uygulamalar, ERP ve entegrasyon yazılımları. Sabit fiyat, önce ücretsiz demo.",
+      "Online mağazanı 10 $ ile başlat: ister site editörüyle kendin kur, ister ben kurayım. Önce demoyu gör, beğenince öde. Aylık 12 $ barındırma ve bakım.",
   },
   nav: [
-    { href: "#urunler", label: "Ürünler" },
-    { href: "#paketler", label: "Paketler" },
-    { href: "#odeme", label: "Ödeme" },
-    { href: "#iletisim", label: "İletişim" },
+    { href: "#fiyat", label: "Fiyat" },
+    { href: "#nasil", label: "Nasıl çalışır" },
+    { href: "#ornekler", label: "Örnekler" },
+    { href: "#hakkimda", label: "Hakkımda" },
   ],
-  cta: "İletişime geç",
+  cta: "WhatsApp'tan yaz",
   hero: {
     kicker: "Tunahan ŞİRİN · Yazılım geliştirici",
-    title: "Web sitesinden ERP'ye, işletmenin ihtiyacı olan yazılımı geliştiriyorum.",
-    lead: "Kurumsal site, online mağaza, mobil uygulama, işletme yazılımı ve entegrasyonlar. Tasarımdan sunucuya kadar her katmanı tek kişi olarak kuruyor ve yayında tutuyorum.",
-    primary: "Ürünlerimi incele",
+    title: "Küçük işletmen için online mağaza. 10 $ ile başla.",
+    lead: "Mağazanı ister site editörüyle kendin kur, ister ben senin için kurayım. Önce demoyu kendi adresinde görürsün, beğenirsen kalanını ödersin. Kodu, sunucuyu ve bakımı tek kişi olarak ben yürütürüm.",
+    primary: "Fiyatları gör",
     secondary: "WhatsApp'tan yaz",
     code: [
-      ["c", "// bugün üzerinde çalıştıklarım"],
-      ["k", "const ", "v", "yetkinlikler", "p", " = {"],
-      ["i", "  web: ", "s", "[\"kurumsal site\", \"e-ticaret\", \"randevu\"],"],
-      ["i", "  mobil: ", "s", "[\"iOS\", \"Android\"],"],
-      ["i", "  erp: ", "s", "[\"satış\", \"stok\", \"finans\", \"üretim\"],"],
-      ["i", "  entegrasyon: ", "s", "[\"pazaryeri\", \"POS\", \"WhatsApp\"],"],
-      ["i", "  altyapı: ", "s", "[\"Linux\", \"Docker\", \"DNS\", \"e-posta\"],"],
+      ["c", "// senin mağazan"],
+      ["k", "const ", "v", "magaza", "p", " = {"],
+      ["i", "  baslangic: ", "s", "\"10 $\","],
+      ["i", "  teslimde: ", "s", "\"89 $\", ", "c", "// demoyu beğenirsen"],
+      ["i", "  aylik: ", "s", "\"12 $\", ", "c", "// barındırma + bakım"],
+      ["i", "  demo: ", "s", "\"magazan.tunahansirin.com\","],
+      ["i", "  alanAdi: ", "s", "\"A + CNAME\","],
       ["p", "};"],
-      ["f", "yayınla", "p", "(yetkinlikler); ", "c", "// ✓ canlıda"],
+      ["f", "yayinla", "p", "(magaza); ", "c", "// ✓ canlıda"],
     ] as string[][],
   },
-  products: {
-    eyebrow: "Ürünler",
-    title: "Geliştirdiğim ve işletmelerde çalışan yazılımlar.",
-    nda: "Müşterilerimle gizlilik sözleşmelerim olduğu için marka ve müşteri adı paylaşmıyorum. Ürünleri yaptıkları işle anlatıyorum; ekran görüntülerindeki veriler örnektir.",
-    items: [
-      {
-        tag: "ERP",
-        title: "Modüler işletme yönetim sistemi",
-        text: "Satıştan üretime, finanstan insan kaynaklarına kadar işletmenin tüm akışını tek çatıda toplar.",
-        points: ["Satış, stok, finans, cari, üretim, servis ve İK modülleri", "Her müşteriye bağımsız veritabanı", "Lisansa göre açılıp kapanan modüller"],
-      },
-      {
-        tag: "Entegrasyon",
-        title: "Pazaryeri sipariş entegrasyonu",
-        text: "Farklı yemek ve market platformlarından gelen siparişleri tek ekranda, tek akışta yönetir.",
-        points: ["Siparişi onaylama, reddetme ve teslim etme tek panelden", "Webhook ile anlık sipariş senkronizasyonu", "Yeni kanal = yeni adaptör; loglama ve hata yönetimi"],
-      },
-      {
-        tag: "Teslimat",
-        title: "Sipariş ve kurye platformu",
-        text: "Siparişin oluşturulmasından kapıya teslimine kadar tüm süreci kapsar.",
-        points: ["Müşteri ve kurye mobil uygulamaları (App Store ve Google Play'de yayında)", "Bayi ve operasyon paneli, kurye havuzu", "Canlı konum ve bildirimler"],
-      },
-      {
-        tag: "POS",
-        title: "Restoran POS ve mali cihaz entegrasyonu",
-        text: "Masadan kasaya, satış operasyonunu kesintisiz yürütür.",
-        points: ["Masa ve sipariş yönetimi, parçalı ödeme", "Mali POS cihazlarıyla doğrudan iletişim", "Bağlantı koptuğunda çalışmaya devam eden yapı"],
-      },
-      {
-        tag: "Restoran",
-        title: "QR menü ve masadan sipariş",
-        text: "Misafir masadaki QR kodu okutur, menüyü görür ve siparişi verir; sipariş mutfağa anında düşer.",
-        points: ["Dijital menü ve rezervasyon", "POS ile gerçek zamanlı iletişim", "Modüler ürün yapısı"],
-      },
-      {
-        tag: "Servis",
-        title: "Bakım ve teknik servis takibi",
-        text: "Cihaz envanterini, dolum ve bakım tarihlerini ve saha servis kayıtlarını takip eder.",
-        points: ["Son kullanım ve bakım hatırlatıcıları", "Müşteri ve konum ilişkilendirme", "Servis kayıtları ve raporlama"],
-      },
-      {
-        tag: "Donanım",
-        title: "Araç teşhis paneli",
-        text: "Araçtan canlı veri okur, arıza kodlarını gösterir ve kodlama yapılmasını sağlar.",
-        points: ["Motor, hız, sıcaklık ve voltaj verileri canlı", "Arıza kodları ve yedekleme", "Kodlama ve önce/sonra karşılaştırma"],
-      },
-    ],
+  film: {
+    label: "Kaydırdıkça ilerleyen kısa film",
+    lines: ["Köşedeki dükkan.", "Artık internette de açık.", "Siparişler sen uyurken de gelir."],
   },
-  screens: {
-    eyebrow: "Gerçek ekranlar",
-    title: "Ürünlerden birkaç ekran.",
-    items: [
-      { src: "/work/entegrasyon-siparisler.jpg", w: 1440, h: 900, caption: "Pazaryeri entegrasyonu · Farklı kanallardan gelen siparişler tek listede." },
-      { src: "/work/siparis-kurye-paneli.jpg", w: 1600, h: 1000, caption: "Sipariş ve kurye platformu · Kurye, ödeme ve teslim durumu." },
-      { src: "/work/obd-panel-canli-veri.jpg", w: 1600, h: 1000, caption: "Araç teşhis paneli · Canlı motor verileri." },
-    ],
-  },
-  packages: {
-    eyebrow: "Paketler",
-    title: "Küçük işletmeler için sabit fiyatlı paketler.",
-    intro: "Fiyatlar ABD doları cinsindendir. Türkiye'deki işler için TL teklif veririm. ERP, entegrasyon ve mobil uygulama gibi özel projelerde yazılı, sabit teklif hazırlarım.",
-    from: "başlangıç",
-    oneTime: "tek sefer",
-    popular: "En çok tercih edilen",
-    items: {
-      qr: { name: "QR Menü", text: "Masadaki QR kodla açılan dijital menü.", time: "2 gün" },
-      starter: { name: "Başlangıç Sitesi", text: "İşletmeyi ve iletişim bilgilerini anlatan tek sayfalık site.", time: "5 gün" },
-      business: { name: "Kurumsal Site", text: "5 sayfaya kadar site, alan adı ve 1 yıl barındırma dahil.", time: "7 gün" },
-      booking: { name: "Randevu Sitesi", text: "Müşterilerin online randevu veya masa ayırttığı site.", time: "10 gün" },
-      store: { name: "Online Mağaza", text: "Ürün kataloğu, sepet, kartla ödeme ve sipariş bildirimleri.", time: "14 gün" },
-      redesign: { name: "Site Yenileme", text: "Eski veya bozuk sitenin modern ve hızlı hale getirilmesi.", time: "5–7 gün" },
+  pricing: {
+    eyebrow: "Fiyat",
+    title: "İki paket, net fiyat.",
+    intro: "Fiyatlar ABD doları cinsindendir. İki pakette de mağaza yayına girdikten sonra aylık 12 $ barındırma ve bakım ücreti vardır.",
+    diy: {
+      name: "Kendin kur",
+      tagline: "Site editörüyle mağazanı kendin kurarsın.",
+      priceNote: "başlangıç",
+      points: ["Hazır mağaza ve site editörü", "Ürün, fiyat ve görsellerini kendin eklersin", "Kendi alan adınla yayına alırsın"],
     },
-    time: "Teslim",
-    care: { name: "Bakım Planı", price: "$29 / ay", text: "Küçük değişiklikler, yedekleme, güncellemeler ve erişilebilirlik takibi." },
+    done: {
+      name: "Senin için kurayım",
+      tagline: "Mağazanı ben kurarım. Önce demoyu görürsün, beğenince kalanını ödersin.",
+      priceNote: "başlangıç",
+      onDelivery: "+ teslimde 89 $",
+      total: "toplam 99 $",
+      points: ["Ürünlerin, logon ve fotoğraflarınla kurulur", "Demo kendi alt adresinde yayınlanır", "Beğenmezsen kalan 89 $'ı ödemezsin"],
+    },
+    monthly: "sonrası aylık 12 $",
+    monthlyNote: "barındırma + bakım",
+    choose: "Bu paketi seç",
+    refund: "Ödemeler iade edilmez. Ödeme yaparak bu şartı kabul etmiş olursun.",
+    platform: {
+      tag: "Kurye ve sipariş platformu",
+      title: "Kendi kurye ve sipariş sistemin mi lazım?",
+      text: "Müşteri uygulaması, kurye uygulaması ve operasyon paneliyle teslimat platformu. Her işletmenin ihtiyacı farklı olduğu için fiyatı görüşerek belirleriz.",
+      cta: "Teklif al",
+    },
   },
   steps: {
-    eyebrow: "Nasıl çalışıyorum",
-    title: "Önce görürsün, sonra ödersin.",
+    eyebrow: "Nasıl çalışır",
+    title: "Dört adımda yayında.",
     items: [
-      { title: "Görüşme", text: "İhtiyacı yazılı olarak netleştiririz." },
-      { title: "Ücretsiz demo", text: "Paketlerde sitenin çalışan bir demosunu ücretsiz hazırlarım." },
-      { title: "Geliştirme", text: "Onayından sonra geliştiririm, ara sürümleri paylaşırım." },
-      { title: "Yayın ve bakım", text: "Canlıya alırım; istersen bakımını da üstlenirim." },
+      { title: "WhatsApp'tan yaz, 10 $ öde", text: "Aşağıdaki bilgileri gönder, başlangıç ücretini öde." },
+      { title: "Demoyu gör", text: "Mağazan kendi alt adresinde açılır, istediğin kadar gez." },
+      { title: "Beğenince kalanını öde", text: "Beğenirsen teslimde kalan 89 $'ı ödersin." },
+      { title: "Alan adını yönlendir", text: "Ana adres için A kaydı, www için CNAME. Değerleri ben gönderirim." },
     ],
+    send: {
+      title: "WhatsApp'tan göndermen gerekenler",
+      fields: [
+        "İşletme adı",
+        "Yetkili adı",
+        "Ülke",
+        "E-posta",
+        "WhatsApp numarası",
+        "Ne satıyorsun",
+        "Alan adın var mı? (varsa adresi / yoksa ben alayım)",
+        "Logo ve fotoğraflar (isteğe bağlı)",
+        "Paket: Kendin kur / Senin için kurayım",
+      ],
+      cta: "Bilgileri WhatsApp'tan gönder",
+    },
+    dns: {
+      title: "Alan adı ayarı",
+      rows: [
+        ["A", "@", "sunucu IP adresi"],
+        ["CNAME", "www", "ana alan adın"],
+      ],
+      note: "Kesin değerleri mağazan hazır olunca yazılı olarak gönderirim.",
+    },
+  },
+  examples: {
+    eyebrow: "Örnek siteler",
+    title: "Hazırladığım örnek siteler.",
+    intro: "Bağımsız işletmeler için hazırladığım konsept siteler. Menüler, ürünler ve fiyatlar örnektir.",
+    concept: "Konsept site",
+    open: "Siteyi aç",
+    all: "Tüm örnekleri gör",
+    categories: { Cafe: "Kafe", Restaurant: "Restoran", "Pet shop": "Pet shop" } as Record<string, string>,
+  },
+  proof: {
+    eyebrow: "Canlıda çalışan iş",
+    stat: "1,000 kurye, kurye panelimizde çalışıyor.",
+    text: "Sipariş ve kurye platformunun mobil uygulamaları App Store ve Google Play'de yayında. Gizlilik sözleşmesi nedeniyle uygulama adlarını burada yazmıyorum.",
+    app: "Kurye uygulaması",
+    appStore: "App Store",
+    googlePlay: "Google Play",
   },
   payment: {
-    eyebrow: "Ödeme planı",
-    title: "Banka havalesiyle, aşamalı ve faturalı.",
-    intro: "Ödemeler Garanti BBVA hesabıma banka havalesiyle yapılır. Hesap bilgileri faturayla birlikte yazılı olarak iletilir. Her ödeme için fatura kesilir.",
-    plans: [
-      { title: "Paketler", lines: ["Demo ücretsiz", "%50 demo onayında", "%50 yayından önce"] },
-      { title: "Özel yazılım", lines: ["%30 sözleşmede", "%40 ara teslimde", "%30 yayında"] },
-      { title: "Bakım planı", lines: ["Aylık veya yıllık", "Yıllık ödemede tek havale", "İstediğin zaman sonlandırılır"] },
-    ],
+    eyebrow: "Ödeme",
+    title: "Banka havalesiyle, faturalı.",
+    intro: "Ödemeler Garanti BBVA hesabıma banka havalesiyle yapılır. Hesap bilgileri faturayla birlikte yazılı olarak gönderilir.",
     methods: [
-      { title: "Türkiye'den", text: "TL ile havale, EFT veya FAST." },
-      { title: "Yurt dışından", text: "USD veya EUR ile uluslararası banka transferi (SWIFT)." },
+      { title: "Uluslararası havale", text: "USD veya EUR ile banka transferi (SWIFT)." },
+      { title: "Yurt içi havale", text: "TL ile havale, EFT veya FAST." },
+    ],
+    refund: "Ödemeler iade edilmez.",
+  },
+  about: {
+    eyebrow: "Hakkımda",
+    title: "Merhaba, ben Tunahan.",
+    story: [
+      "Yıllardır işletmeler için yazılım geliştiriyorum: ERP sistemleri, pazaryeri entegrasyonları, restoran POS'ları ve App Store ile Google Play'de yayında olan kurye uygulamaları.",
+      "Tasarımdan koda, sunucudan alan adı ayarına kadar her katmanı kendim kuruyor ve yayında tutuyorum.",
+      "Küçük işletmelerin de bu kalitede bir mağazaya, anlaşılır bir fiyatla sahip olabilmesini istiyorum. Mağazanı kuran kişiyle doğrudan konuşursun, arada kimse yok.",
+    ],
+    photoAlt: "Tunahan Şirin",
+    links: { linkedin: "LinkedIn", instagram: "Instagram" },
+  },
+  other: {
+    eyebrow: "Diğer işler",
+    title: "Online mağaza dışında yaptıklarım.",
+    nda: "Gizlilik sözleşmeleri nedeniyle marka ve müşteri adı paylaşmıyorum.",
+    items: [
+      { tag: "ERP", text: "Satış, stok, finans, üretim ve İK modülleriyle işletme yönetim sistemi." },
+      { tag: "Entegrasyon", text: "Farklı sipariş platformlarını tek panelde toplayan entegrasyon." },
+      { tag: "POS", text: "Restoran POS'u ve mali cihaz entegrasyonu." },
+      { tag: "QR menü", text: "Masadaki QR kodla menü ve masadan sipariş." },
+      { tag: "Servis", text: "Bakım ve saha servisi takip sistemi." },
+      { tag: "Araç teşhis", text: "Araçtan canlı veri okuyan ve kodlama yapan teşhis paneli." },
     ],
   },
   contact: {
-    title: "Bir projen mi var? Birkaç cümleyle anlat, en kısa sürede dönüş yapayım.",
+    title: "Mağazanı konuşalım. WhatsApp'tan yaz ya da ara.",
+    lead: "Form doldurmak yok. Mesajını doğrudan ben okurum, genelde aynı gün dönerim.",
     whatsapp: "WhatsApp'tan yaz",
+    call: "Ara",
     email: "E-posta gönder",
-    whatsappText: "Merhaba Tunahan Bey, bir proje hakkında görüşmek istiyorum.",
+    instagram: "Instagram",
+    whatsappText: "Merhaba Tunahan, online mağaza hakkında bilgi almak istiyorum.",
+    quoteText: "Merhaba Tunahan, kurye ve sipariş platformu için teklif almak istiyorum.",
+    templateIntro: "Merhaba Tunahan, online mağaza başvurusu:",
   },
   footer: { nda: "Projeler gizlilik sözleşmeleri kapsamındadır; marka ve müşteri adları paylaşılmaz." },
 };
 
 const en: typeof tr = {
   meta: {
-    title: "Tunahan Şirin — Software developer",
+    title: "Tunahan Şirin — Online stores for small businesses",
     description:
-      "Websites, online stores, mobile apps, ERP and integration software for businesses. Fixed prices, free demo first.",
+      "Start your online store for $10: build it yourself with the site editor, or I build it for you. See the demo first, pay the rest when you like it. $12/month hosting and care.",
   },
   nav: [
-    { href: "#products", label: "Products" },
-    { href: "#packages", label: "Packages" },
-    { href: "#payment", label: "Payment" },
-    { href: "#contact", label: "Contact" },
+    { href: "#pricing", label: "Pricing" },
+    { href: "#how", label: "How it works" },
+    { href: "#examples", label: "Examples" },
+    { href: "#about", label: "About" },
   ],
-  cta: "Get in touch",
+  cta: "Chat on WhatsApp",
   hero: {
     kicker: "Tunahan Şirin · Software developer",
-    title: "From websites to ERP, I build the software your business needs.",
-    lead: "Business websites, online stores, mobile apps, business software and integrations. I design, build and run every layer myself, from the interface to the server.",
-    primary: "See my products",
+    title: "An online store for your small business. Start for $10.",
+    lead: "Build it yourself with the site editor, or let me build it for you. You see the demo on its own address first and pay the rest only if you like it. I write the code, run the server and look after it myself.",
+    primary: "See pricing",
     secondary: "Chat on WhatsApp",
     code: [
-      ["c", "// what I work on"],
-      ["k", "const ", "v", "skills", "p", " = {"],
-      ["i", "  web: ", "s", "[\"business sites\", \"e-commerce\", \"booking\"],"],
-      ["i", "  mobile: ", "s", "[\"iOS\", \"Android\"],"],
-      ["i", "  erp: ", "s", "[\"sales\", \"stock\", \"finance\", \"production\"],"],
-      ["i", "  integrations: ", "s", "[\"marketplaces\", \"POS\", \"WhatsApp\"],"],
-      ["i", "  infra: ", "s", "[\"Linux\", \"Docker\", \"DNS\", \"email\"],"],
+      ["c", "// your store"],
+      ["k", "const ", "v", "store", "p", " = {"],
+      ["i", "  start: ", "s", "\"$10\","],
+      ["i", "  onDelivery: ", "s", "\"$89\", ", "c", "// if you like the demo"],
+      ["i", "  monthly: ", "s", "\"$12\", ", "c", "// hosting + care"],
+      ["i", "  demo: ", "s", "\"yourshop.tunahansirin.com\","],
+      ["i", "  domain: ", "s", "\"A + CNAME\","],
       ["p", "};"],
-      ["f", "deploy", "p", "(skills); ", "c", "// ✓ live"],
+      ["f", "deploy", "p", "(store); ", "c", "// ✓ live"],
     ],
   },
-  products: {
-    eyebrow: "Products",
-    title: "Software I've built that runs in real businesses.",
-    nda: "I work under confidentiality agreements with my clients, so I don't share brand or client names. Each product is described by what it does; data in the screenshots is sample data.",
-    items: [
-      {
-        tag: "ERP",
-        title: "Modular business management system",
-        text: "Brings a company's whole flow together in one place, from sales to production and finance to HR.",
-        points: ["Sales, stock, finance, accounts, production, service and HR modules", "A separate database for every client", "Modules switched on and off by licence"],
-      },
-      {
-        tag: "Integration",
-        title: "Marketplace order integration",
-        text: "Manages orders from different food and grocery platforms on one screen, in one flow.",
-        points: ["Accept, reject and complete orders from one panel", "Real-time order sync via webhooks", "New channel = new adapter; logging and error handling"],
-      },
-      {
-        tag: "Delivery",
-        title: "Ordering and courier platform",
-        text: "Covers the whole journey, from placing an order to delivery at the door.",
-        points: ["Customer and courier mobile apps (live on the App Store and Google Play)", "Partner and operations panel, courier pool", "Live location and notifications"],
-      },
-      {
-        tag: "POS",
-        title: "Restaurant POS and fiscal device integration",
-        text: "Runs sales from the table to the till without interruption.",
-        points: ["Tables and orders, split payments", "Direct communication with fiscal POS devices", "Keeps working when the connection drops"],
-      },
-      {
-        tag: "Restaurant",
-        title: "QR menu and table ordering",
-        text: "Guests scan the QR code on the table, see the menu and order; the kitchen gets it instantly.",
-        points: ["Digital menu and reservations", "Real-time link to the POS", "Modular product structure"],
-      },
-      {
-        tag: "Service",
-        title: "Maintenance and field service tracking",
-        text: "Tracks equipment inventory, refill and maintenance dates and field service records.",
-        points: ["Expiry and maintenance reminders", "Linked to clients and locations", "Service records and reports"],
-      },
-      {
-        tag: "Hardware",
-        title: "Vehicle diagnostics panel",
-        text: "Reads live data from the vehicle, shows fault codes and handles coding.",
-        points: ["Live engine, speed, temperature and voltage data", "Fault codes and backups", "Coding with before/after comparison"],
-      },
-    ],
+  film: {
+    label: "A short film that plays as you scroll",
+    lines: ["The shop on the corner.", "Now open online too.", "Orders keep coming while you sleep."],
   },
-  screens: {
-    eyebrow: "Real screens",
-    title: "A few screens from the products.",
-    items: [
-      { src: "/work/entegrasyon-siparisler.jpg", w: 1440, h: 900, caption: "Marketplace integration · Orders from different channels in one list." },
-      { src: "/work/siparis-kurye-paneli.jpg", w: 1600, h: 1000, caption: "Ordering and courier platform · Courier, payment and delivery status." },
-      { src: "/work/obd-panel-canli-veri.jpg", w: 1600, h: 1000, caption: "Vehicle diagnostics panel · Live engine data." },
-    ],
-  },
-  packages: {
-    eyebrow: "Packages",
-    title: "Fixed-price packages for small businesses.",
-    intro: "Prices are in US dollars. For custom projects like ERP, integrations and mobile apps, I prepare a fixed quote in writing.",
-    from: "from",
-    oneTime: "one-time",
-    popular: "Most popular",
-    items: {
-      qr: { name: "QR Menu", text: "A digital menu guests open from a QR code on the table.", time: "2 days" },
-      starter: { name: "Starter Website", text: "A one-page site with who you are and how to reach you.", time: "5 days" },
-      business: { name: "Business Website", text: "Up to 5 pages, with domain and 1 year of hosting.", time: "7 days" },
-      booking: { name: "Booking Website", text: "Customers book appointments or tables online.", time: "10 days" },
-      store: { name: "Online Store", text: "Product catalogue, cart, card payments and order alerts.", time: "14 days" },
-      redesign: { name: "Website Redesign", text: "An old or broken site made modern and fast.", time: "5–7 days" },
+  pricing: {
+    eyebrow: "Pricing",
+    title: "Two packages, clear prices.",
+    intro: "Prices are in US dollars. With both packages, hosting and care is $12 a month once your store is live.",
+    diy: {
+      name: "Build it yourself",
+      tagline: "You set up your store yourself with the site editor.",
+      priceNote: "to start",
+      points: ["Ready-made store and site editor", "Add your own products, prices and photos", "Go live on your own domain"],
     },
-    time: "Delivery",
-    care: { name: "Care Plan", price: "$29 / month", text: "Small changes, backups, updates and uptime monitoring." },
+    done: {
+      name: "We build it for you",
+      tagline: "I build your store. You see the demo first and pay the rest when you like it.",
+      priceNote: "to start",
+      onDelivery: "+ $89 on delivery",
+      total: "$99 in total",
+      points: ["Built with your products, logo and photos", "Demo published on its own sub-address", "Don't like it? You don't pay the $89"],
+    },
+    monthly: "then $12 / month",
+    monthlyNote: "hosting + care",
+    choose: "Choose this package",
+    refund: "Payments are non-refundable. By paying, you accept this.",
+    platform: {
+      tag: "Courier and ordering platform",
+      title: "Need your own courier and ordering system?",
+      text: "A delivery platform with a customer app, a courier app and an operations panel. Every business needs something different, so we agree on the price together.",
+      cta: "Get a quote",
+    },
   },
   steps: {
-    eyebrow: "How I work",
-    title: "You see it first, then you pay.",
+    eyebrow: "How it works",
+    title: "Live in four steps.",
     items: [
-      { title: "Brief", text: "We agree on what you need, in writing." },
-      { title: "Free demo", text: "For packages, I build a working demo of your site for free." },
-      { title: "Build", text: "After your approval I build it and share progress." },
-      { title: "Launch & care", text: "I put it live and can look after it afterwards." },
+      { title: "Message me and pay $10", text: "Send the details below on WhatsApp and pay the starting fee." },
+      { title: "See your demo", text: "Your store opens on its own sub-address. Look around as much as you like." },
+      { title: "Like it? Pay the rest", text: "If you like it, you pay the remaining $89 on delivery." },
+      { title: "Point your domain", text: "An A record for the main address, a CNAME for www. I send you the values." },
     ],
+    send: {
+      title: "What to send me on WhatsApp",
+      fields: [
+        "Business name",
+        "Your name",
+        "Country",
+        "Email",
+        "WhatsApp number",
+        "What you sell",
+        "Do you have a domain? (yes: the address / no: I'll get one for you)",
+        "Logo and photos (optional)",
+        "Package: Build it yourself / We build it for you",
+      ],
+      cta: "Send the details on WhatsApp",
+    },
+    dns: {
+      title: "Domain settings",
+      rows: [
+        ["A", "@", "server IP address"],
+        ["CNAME", "www", "your main domain"],
+      ],
+      note: "I send you the exact values in writing when your store is ready.",
+    },
+  },
+  examples: {
+    eyebrow: "Example sites",
+    title: "Example sites I've built.",
+    intro: "Concept sites I designed for independent businesses. Menus, products and prices are examples.",
+    concept: "Concept site",
+    open: "Open site",
+    all: "See all examples",
+    categories: { Cafe: "Café", Restaurant: "Restaurant", "Pet shop": "Pet shop" },
+  },
+  proof: {
+    eyebrow: "Live work",
+    stat: "1,000 couriers work in our courier panel.",
+    text: "The mobile apps of the ordering and courier platform are live on the App Store and Google Play. I don't name the apps here because of a confidentiality agreement.",
+    app: "Courier app",
+    appStore: "App Store",
+    googlePlay: "Google Play",
   },
   payment: {
-    eyebrow: "Payment plan",
-    title: "Bank transfer, in stages, with an invoice.",
-    intro: "Payments are made by bank transfer to my Garanti BBVA account. Bank details are sent in writing with the invoice. Every payment is invoiced.",
-    plans: [
-      { title: "Packages", lines: ["Demo is free", "50% when you approve the demo", "50% before launch"] },
-      { title: "Custom software", lines: ["30% on signing", "40% at the midpoint delivery", "30% at launch"] },
-      { title: "Care plan", lines: ["Monthly or yearly", "One transfer for a year", "Cancel anytime"] },
-    ],
+    eyebrow: "Payment",
+    title: "Bank transfer, with an invoice.",
+    intro: "Payments are made by bank transfer to my Garanti BBVA account. Bank details are sent in writing with the invoice.",
     methods: [
-      { title: "From abroad", text: "International bank transfer (SWIFT) in USD or EUR." },
-      { title: "From Turkey", text: "Bank transfer in TRY (havale, EFT or FAST)." },
+      { title: "International transfer", text: "Bank transfer (SWIFT) in USD or EUR." },
+      { title: "Local transfer (TRY)", text: "Havale, EFT or FAST in TRY." },
+    ],
+    refund: "Payments are non-refundable.",
+  },
+  about: {
+    eyebrow: "About",
+    title: "Hi, I'm Tunahan.",
+    story: [
+      "I've been building software for businesses for years: ERP systems, marketplace integrations, restaurant POS and courier apps that are live on the App Store and Google Play.",
+      "I build and run every layer myself, from design and code to the server and your domain settings.",
+      "I want small businesses to have a store of the same quality, at a price that makes sense. You talk directly to the person who builds your store, nobody in between.",
+    ],
+    photoAlt: "Tunahan Şirin",
+    links: { linkedin: "LinkedIn", instagram: "Instagram" },
+  },
+  other: {
+    eyebrow: "Other work",
+    title: "What else I build.",
+    nda: "I work under confidentiality agreements, so I don't share brand or client names.",
+    items: [
+      { tag: "ERP", text: "Business management system with sales, stock, finance, production and HR modules." },
+      { tag: "Integration", text: "One panel for orders coming from different ordering platforms." },
+      { tag: "POS", text: "Restaurant POS with fiscal device integration." },
+      { tag: "QR menu", text: "QR code menus and ordering from the table." },
+      { tag: "Service", text: "Maintenance and field service tracking." },
+      { tag: "Diagnostics", text: "Vehicle diagnostics panel with live data and coding." },
     ],
   },
   contact: {
-    title: "Have a project? Tell me in a few sentences and I'll get back to you soon.",
+    title: "Let's talk about your store. Message me on WhatsApp or call.",
+    lead: "No forms. I read every message myself and usually reply the same day.",
     whatsapp: "Chat on WhatsApp",
+    call: "Call",
     email: "Send an email",
-    whatsappText: "Hi Tunahan, I'd like to talk about a project.",
+    instagram: "Instagram",
+    whatsappText: "Hi Tunahan, I'd like to know more about an online store.",
+    quoteText: "Hi Tunahan, I'd like a quote for a courier and ordering platform.",
+    templateIntro: "Hi Tunahan, here are my details for an online store:",
   },
   footer: { nda: "Projects are covered by confidentiality agreements; brand and client names are not shared." },
 };
 
 export const content = { tr, en };
 export type SiteContent = typeof tr;
+
+/** WhatsApp'a hazır başvuru şablonu: form yerine müşteri bu alanları doldurup gönderir. */
+export function applicationTemplate(lang: Lang) {
+  const t = content[lang];
+  return [t.contact.templateIntro, "", ...t.steps.send.fields.map((f) => `${f.replace(/ \(.*\)$/, "")}: `)].join("\n");
+}

@@ -6,8 +6,10 @@ const nextConfig: NextConfig = {
   // Gizlilik sözleşmeleri: marka/müşteri adı içeren proje detay sayfaları yayında kapalı (2026-11-27).
   async redirects() {
     return [
-      { source: "/projeler", destination: "/#urunler", permanent: false },
-      { source: "/projeler/:slug*", destination: "/#urunler", permanent: false },
+      { source: "/projeler", destination: "/tr", permanent: false },
+      { source: "/projeler/:slug*", destination: "/tr", permanent: false },
+      // 2026-11-28: site İngilizce açılır; eski /en adresi ana sayfaya taşındı.
+      { source: "/en", destination: "/", permanent: true },
     ];
   },
   partialPrefetching: true,

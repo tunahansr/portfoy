@@ -9,7 +9,7 @@ import { content } from "@/content/site";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 /**
- * İngilizce kök layout (/en): yurt dışındaki küçük işletmeler için açık temalı satış sayfası.
+ * İngilizce kök layout (/): site İngilizce açılır (2026-11-28). Hedef: yurt dışındaki küçük işletmeler.
  * Türkçe site app/(site)/layout.tsx altındadır; iki dil arasında geçiş tam sayfa yüklemesidir.
  */
 const title = content.en.meta.title;
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: title, template: "%s · Tunahan Şirin" },
   description,
-  authors: [{ name: profile.name, url: `${profile.siteUrl}/en` }],
+  authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
-  alternates: { canonical: "/en", languages: { en: "/en", "tr-TR": "/", "x-default": "/" } },
+  alternates: { canonical: "/", languages: { en: "/", "tr-TR": "/tr", "x-default": "/" } },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/en",
+    url: "/",
     siteName: "Tunahan Şirin",
     title,
     description,

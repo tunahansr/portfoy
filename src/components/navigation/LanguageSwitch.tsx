@@ -12,8 +12,8 @@ export function LanguageSwitch({ current, tone = "dark", className = "" }: Props
       ? { wrap: "border-line text-muted", active: "bg-text text-graphite", idle: "hover:text-text" }
       : { wrap: "border-ink/15 text-ink/60", active: "bg-ink text-paper", idle: "hover:text-ink" };
   const items = [
-    { code: "tr", label: "TR", href: "/", lang: "tr", title: "Türkçe" },
-    { code: "en", label: "EN", href: "/en", lang: "en", title: "English" },
+    { code: "en", label: "EN", href: "/", lang: "en", title: "English" },
+    { code: "tr", label: "TR", href: "/tr", lang: "tr", title: "Türkçe" },
   ] as const;
   return (
     <div

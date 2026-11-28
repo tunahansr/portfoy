@@ -5,6 +5,6 @@ import { absoluteUrl } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
-    { url: absoluteUrl("/en"), changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/tr"), changeFrequency: "monthly", priority: 0.9 },
   ];
 }

@@ -7,7 +7,7 @@ import { contactLinks, profile } from "@/data/profile";
 /** TR ve EN için ortak başlık: 4 menü maddesi, dil seçici ve tek çağrı. */
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = content[lang];
-  const home = lang === "tr" ? "/" : "/en";
+  const home = lang === "tr" ? "/tr" : "/";
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
       <nav aria-label={lang === "tr" ? "Ana menü" : "Main"} className="container-x flex h-[var(--header-h)] max-w-[1240px] items-center justify-between gap-3">
