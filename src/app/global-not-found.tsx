@@ -25,10 +25,10 @@ export default function GlobalNotFound() {
           <p className="mt-4 max-w-lg text-muted">{t.notFound.text}</p>
           <p className="mt-2 max-w-lg text-dim" lang="en">This page could not be found.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/" prefetch={false} className="inline-flex min-h-12 w-fit items-center rounded-full bg-text px-6 font-medium text-graphite hover:bg-cyan">
+            <Link href="/tr" prefetch={false} className="inline-flex min-h-12 w-fit items-center rounded-full bg-text px-6 font-medium text-graphite hover:bg-cyan">
               {t.notFound.home}
             </Link>
-            <Link href="/en" prefetch={false} lang="en" className="inline-flex min-h-12 w-fit items-center rounded-full border border-line-strong px-6 hover:border-cyan">
+            <Link href="/" prefetch={false} lang="en" className="inline-flex min-h-12 w-fit items-center rounded-full border border-line-strong px-6 hover:border-cyan">
               English
             </Link>
           </div>

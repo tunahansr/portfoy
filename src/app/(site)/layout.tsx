@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
   publisher: profile.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/tr", languages: { "tr-TR": "/tr", en: "/", "x-default": "/" } },
   openGraph: {
     type: "website",
     locale: ogLocale[defaultLocale],
-    url: "/",
+    url: "/tr",
     siteName: profile.name,
     title: t.meta.title,
     description: t.meta.description,

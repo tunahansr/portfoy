@@ -9,7 +9,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
         <p>© 2026 {lang === "tr" ? profile.name : "Tunahan Şirin"} · {content[lang].footer.nda}</p>
         <div className="flex gap-5">
           <a href={lang === "tr" ? contactLinks.mailto : contactLinks.businessMailto} className="hover:text-ink">{email}</a>
-          <a href={contactLinks.tel} className="hover:text-ink">{profile.contact.phoneDisplay}</a>
+          <a href={contactLinks.tel} className="hover:text-ink">{profile.contact.phoneDisplayIntl}</a>
+          <a href={profile.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Instagram</a>
         </div>
       </div>
     </footer>
