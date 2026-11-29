@@ -12,11 +12,12 @@ import { useMotionPref } from "@/components/motion/MotionProvider";
  * Hareket azaltılmışsa video oynatılmaz; her bölümün posteri sabit arka plan olur.
  */
 export const storyScenes = [
+  // Sahne süreleri (sn): mağaza 10, sipariş 10, kurye 12, restoran 10, kapı 12 → story.mp4 toplam ~54 sn.
   { id: "store", start: 0, end: 10 },
   { id: "order", start: 10, end: 20 },
-  { id: "courier", start: 20, end: 30 },
-  { id: "restaurant", start: 30, end: 40 },
-  { id: "door", start: 40, end: 50 },
+  { id: "courier", start: 20, end: 32 },
+  { id: "restaurant", start: 32, end: 42 },
+  { id: "door", start: 42, end: 54 },
 ] as const;
 export type SceneId = (typeof storyScenes)[number]["id"];
 
