@@ -126,8 +126,8 @@ export function SiteHome({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 2 · Kaydırmayla oynayan gerçekçi film */}
-      <ScrollFilm lines={t.film.lines} label={t.film.label} />
+      {/* 2 · Film 1: mağaza (kaydırmayla oynar) */}
+      <ScrollFilm name="hero-store" {...t.films.store} />
 
       {/* 3 · Fiyat */}
       <section id={ids.pricing} aria-labelledby="pricing-title" className="py-20 sm:py-28">
@@ -191,6 +191,9 @@ export function SiteHome({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      {/* Film 2: sipariş */}
+      <ScrollFilm name="scene-order" length={220} {...t.films.order} />
 
       {/* 4 · Nasıl çalışır */}
       <section id={ids.steps} aria-labelledby="steps-title" className="border-t border-ink/10 bg-card py-20 sm:py-28">
@@ -279,6 +282,9 @@ export function SiteHome({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </section>
+
+      {/* Film 3: kurye (kanıt bölümünün girişi) */}
+      <ScrollFilm name="scene-courier" length={220} {...t.films.courier} />
 
       {/* 6 · Kanıt (koyu) */}
       <section aria-labelledby="proof-title" className="bg-[#070a14] py-20 text-white sm:py-24">
@@ -381,6 +387,9 @@ export function SiteHome({ lang }: { lang: Lang }) {
           </ul>
         </div>
       </section>
+
+      {/* Film 4: kapıda teslim */}
+      <ScrollFilm name="scene-door" length={220} {...t.films.door} />
 
       {/* 10 · İletişim (form yok: WhatsApp, telefon, e-posta) */}
       <section id={ids.contact} aria-labelledby="contact-title" className="bg-[#070a14] py-20 text-white sm:py-28">

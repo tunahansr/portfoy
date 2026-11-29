@@ -4,22 +4,38 @@ import { useEffect, useRef, useState } from "react";
 import { useMotionPref } from "@/components/motion/MotionProvider";
 
 /**
- * "Mağazanın içine gir" filmi: gerçekçi video (Higgsfield ile üretildi) sayfa kaydırıldıkça ileri/geri oynar.
- * Bölüm 300vh yüksekliğinde; video yapışkan (sticky) kalır, kaydırma oranı videonun zamanına çevrilir.
+ * Kaydırmalı film sahnesi: gerçekçi video (Higgsfield ile üretildi) sayfa kaydırıldıkça ileri/geri oynar.
+ * Sitede 4 sahne var (mağaza, sipariş, kurye, kapı). Bölüm varsayılan 300svh yüksekliğinde; video yapışkan (sticky) kalır, kaydırma oranı videonun zamanına çevrilir.
  * Videolar her karesi anahtar kare olacak şekilde kodlandı (-g 1) ki geri sarma da akıcı olsun.
  * Hareket azaltılmışsa video oynatılmaz; poster ve metinler sabit gösterilir.
  */
-type Props = { lines: readonly string[]; label: string };
+type Props = {
+  lines: readonly string[];
+  label: string;
+  /** public/videos altındaki dosya adı: <name>.mp4, <name>-mobile.mp4 ve aynı adlı .jpg posterler. */
+  name: string;
+  /** Bölüm yüksekliği (svh). Uzun = daha yavaş ilerleyen film. */
+  length?: number;
+};
 
-const SRC = { desktop: "/videos/hero-store.mp4", mobile: "/videos/hero-store-mobile.mp4" };
-const POSTER = { desktop: "/videos/hero-store.jpg", mobile: "/videos/hero-store-mobile.jpg" };
-
-export function ScrollFilm({ lines, label }: Props) {
+export function ScrollFilm({ lines, label, name, length = 300 }: Props) {
+  const SRC = { desktop: `/videos/${name}.mp4`, mobile: `/videos/${name}-mobile.mp4` };
+  const POSTER = { desktop: `/videos/${name}.jpg`, mobile: `/videos/${name}-mobile.jpg` };
   const { reduced } = useMotionPref();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [progress, setProgress] = useState(0);
   const [mobile, setMobile] = useState(false);
+  // Videolar ağırdır: yalnızca bölüm ekrana yaklaşınca yüklenir.
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setNear(true), { rootMargin: "150% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -30,7 +46,7 @@ export function ScrollFilm({ lines, label }: Props) {
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !near) return;
     const section = sectionRef.current;
     const video = videoRef.current;
     if (!section || !video) return;
@@ -69,7 +85,7 @@ export function ScrollFilm({ lines, label }: Props) {
       window.removeEventListener("scroll", measure);
       window.removeEventListener("resize", measure);
     };
-  }, [reduced, mobile]);
+  }, [reduced, mobile, near]);
 
   const key = mobile ? "mobile" : "desktop";
 
@@ -90,12 +106,12 @@ export function ScrollFilm({ lines, label }: Props) {
   // Her satır kaydırmanın bir dilimine denk gelir; dilimin ortasında tam görünür.
   const slice = 1 / lines.length;
   return (
-    <section ref={sectionRef} aria-label={label} className="relative h-[300svh] bg-[#070a14]">
+    <section ref={sectionRef} aria-label={label} className="relative bg-[#070a14]" style={{ height: `${length}svh` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <video
           key={key}
           ref={videoRef}
-          src={SRC[key]}
+          src={near ? SRC[key] : undefined}
           poster={POSTER[key]}
           muted
           playsInline

@@ -51,9 +51,12 @@ const tr = {
       ["f", "yayinla", "p", "(magaza); ", "c", "// ✓ canlıda"],
     ] as string[][],
   },
-  film: {
-    label: "Kaydırdıkça ilerleyen kısa film",
-    lines: ["Köşedeki dükkan.", "Artık internette de açık.", "Siparişler sen uyurken de gelir."],
+  /** Kaydırmalı film sahneleri (sırayla: mağaza, sipariş, kurye, kapı). */
+  films: {
+    store: { label: "Kaydırdıkça ilerleyen film: mağaza", lines: ["Köşedeki dükkan.", "Artık internette de açık.", "Siparişler sen uyurken de gelir."] },
+    order: { label: "Kaydırdıkça ilerleyen film: sipariş", lines: ["Telefona yeni sipariş düşer.", "Özenle paketlenir."] },
+    courier: { label: "Kaydırdıkça ilerleyen film: kurye", lines: ["Kurye paketi alır.", "Yolda, haritada canlı."] },
+    door: { label: "Kaydırdıkça ilerleyen film: teslimat", lines: ["Ve kapıda.", "Sıradaki mağaza seninki olsun."] },
   },
   pricing: {
     eyebrow: "Fiyat",
@@ -213,9 +216,11 @@ const en: typeof tr = {
       ["f", "deploy", "p", "(store); ", "c", "// ✓ live"],
     ],
   },
-  film: {
-    label: "A short film that plays as you scroll",
-    lines: ["The shop on the corner.", "Now open online too.", "Orders keep coming while you sleep."],
+  films: {
+    store: { label: "A film that plays as you scroll: the shop", lines: ["The shop on the corner.", "Now open online too.", "Orders keep coming while you sleep."] },
+    order: { label: "A film that plays as you scroll: the order", lines: ["A new order comes in.", "Packed with care."] },
+    courier: { label: "A film that plays as you scroll: the courier", lines: ["A courier picks it up.", "On its way, live on the map."] },
+    door: { label: "A film that plays as you scroll: the delivery", lines: ["And at the door.", "Let's make the next store yours."] },
   },
   pricing: {
     eyebrow: "Pricing",
